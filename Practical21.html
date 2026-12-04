@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore upcoming college events, festivals, workshops and activities.">
+
+    <title>Campus Events | University Life</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            background: #101b35;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #f5b942;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            color: #dce3f1;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #f5b942;
+        }
+
+        .hero {
+            min-height: 430px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, rgba(10, 20, 43, 0.94), rgba(10, 20, 43, 0.45)),
+            url("https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&auto=format&fit=crop&q=75") center/cover no-repeat;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #f5b942;
+            color: #101b35;
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 62px);
+            line-height: 1.12;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #e0e6f2;
+            font-size: 16px;
+            max-width: 520px;
+            margin-bottom: 30px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: #f5b942;
+            color: #101b35;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-weight: 700;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .primary-btn:hover {
+            background: #ffd16d;
+            transform: translateY(-3px);
+        }
+
+        .section {
+            padding: 75px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .section-heading span {
+            color: #c18b1d;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(27px, 4vw, 38px);
+            color: #101b35;
+            margin-top: 8px;
+        }
+
+        .section-heading p {
+            color: #697386;
+            margin-top: 8px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(16, 27, 53, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(16, 27, 53, 0.13);
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 215px;
+            object-fit: cover;
+        }
+
+        .event-content {
+            padding: 23px;
+        }
+
+        .event-date {
+            color: #bd861c;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .event-content h3 {
+            color: #101b35;
+            font-size: 20px;
+            margin: 8px 0;
+        }
+
+        .event-content p {
+            color: #697386;
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .event-link {
+            color: #172e59;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .event-link:hover {
+            color: #c18b1d;
+        }
+
+        .gallery-section {
+            background: #101b35;
+            color: white;
+        }
+
+        .gallery-section .section-heading h2 {
+            color: white;
+        }
+
+        .gallery-section .section-heading p {
+            color: #bdc7d9;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.04);
+        }
+
+        .notice {
+            margin: 65px 8%;
+            padding: 35px;
+            border-radius: 15px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 8px 25px rgba(16, 27, 53, 0.06);
+        }
+
+        .notice h2 {
+            color: #101b35;
+            margin-bottom: 7px;
+        }
+
+        .notice p {
+            color: #697386;
+        }
+
+        footer {
+            background: #0a1227;
+            color: #bdc7d9;
+            text-align: center;
+            padding: 28px 15px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+
+            .event-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 390px;
+                padding: 60px 7%;
+            }
+
+            .section {
+                padding: 55px 6%;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-grid img {
+                height: 145px;
+            }
+
+            .notice {
+                margin: 45px 6%;
+                padding: 25px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+        @media (max-width: 360px) {
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            CAMPUS<span>EVENTS</span>
+        </div>
+
+        <nav>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#events">Events</a>
+                </li>
+
+                <li>
+                    <a href="#gallery">Gallery</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    EXPERIENCE CAMPUS LIFE
+                </span>
+
+                <h1>
+                    Where Ideas Meet Experiences.
+                </h1>
+
+                <p>
+                    Discover exciting festivals, technical workshops, cultural celebrations and unforgettable moments at our university.
+                </p>
+
+                <a href="#events" class="primary-btn">
+                    Explore Events
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="section" id="events">
+
+            <div class="section-heading">
+
+                <span>What's Happening</span>
+
+                <h2>
+                    Upcoming Events
+                </h2>
+
+                <p>
+                    Be a part of something exciting.
+                </p>
+
+            </div>
+
+            <div class="event-grid">
+
+                <article class="event-card">
+
+                    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=700&auto=format&fit=crop&q=75" alt="Live music festival" width="700" height="450" fetchpriority="high">
+
+                    <div class="event-content">
+
+                        <span class="event-date">
+                            15 December 2026
+                        </span>
+
+                        <h3>
+                            Cultural Fest
+                        </h3>
+
+                        <p>
+                            Celebrate music, dance, creativity and culture with students from across the university.
+                        </p>
+
+                        <a href="#contact" class="event-link">
+                            Learn More →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="event-card">
+
+                    <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=700&auto=format&fit=crop&q=75" alt="Students attending a technology conference" width="700" height="450" loading="lazy">
+
+                    <div class="event-content">
+
+                        <span class="event-date">
+                            20 December 2026
+                        </span>
+
+                        <h3>
+                            Tech Summit
+                        </h3>
+
+                        <p>
+                            Explore new technologies, innovation and exciting ideas through expert sessions.
+                        </p>
+
+                        <a href="#contact" class="event-link">
+                            Learn More →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="event-card">
+
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&auto=format&fit=crop&q=75" alt="Student working on a laptop" width="700" height="450" loading="lazy">
+
+                    <div class="event-content">
+
+                        <span class="event-date">
+                            24 December 2026
+                        </span>
+
+                        <h3>
+                            Coding Challenge
+                        </h3>
+
+                        <p>
+                            Test your programming skills, solve problems and compete with talented developers.
+                        </p>
+
+                        <a href="#contact" class="event-link">
+                            Learn More →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="section gallery-section" id="gallery">
+
+            <div class="section-heading">
+
+                <span>Campus Memories</span>
+
+                <h2>
+                    Moments That Matter
+                </h2>
+
+                <p>
+                    A glimpse into the energy and spirit of university life.
+                </p>
+
+            </div>
+
+            <div class="gallery-grid">
+
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=500&auto=format&fit=crop&q=70" alt="University students on campus" width="500" height="350" loading="lazy">
+
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=500&auto=format&fit=crop&q=70" alt="Students studying together" width="500" height="350" loading="lazy">
+
+                <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=500&auto=format&fit=crop&q=70" alt="College celebration" width="500" height="350" loading="lazy">
+
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500&auto=format&fit=crop&q=70" alt="Friends enjoying an event" width="500" height="350" loading="lazy">
+
+            </div>
+
+        </section>
+
+        <section class="notice" id="contact">
+
+            <div>
+
+                <h2>
+                    Don't Miss the Next Event!
+                </h2>
+
+                <p>
+                    Stay connected with campus activities and make every moment count.
+                </p>
+
+            </div>
+
+            <a href="mailto:events@campus.edu" class="primary-btn">
+                Contact Us
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            © 2026 Campus Events. All Rights Reserved.
+        </p>
+
+        <p>
+            Designed for a better campus experience.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

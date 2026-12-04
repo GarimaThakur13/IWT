@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Connect | Student Community</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6fa;
+            color: #20243a;
+        }
+
+        /* HEADER */
+
+        header {
+            background-color: #171d35;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffbd59;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #ffbd59;
+            left: 0;
+            bottom: -7px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffbd59;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 440px;
+            padding: 80px 8%;
+            background: linear-gradient(120deg, #222b50, #394c80);
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1::after {
+            content: ".";
+            color: #ffbd59;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #e0e5f3;
+            margin-bottom: 30px;
+        }
+
+        .hero-content p::before {
+            content: "✦ ";
+            color: #ffbd59;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #ffbd59;
+            color: #171d35;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background-color: white;
+            transform: translateY(-4px);
+        }
+
+        .button:active {
+            transform: scale(0.95);
+        }
+
+        /* SECTION HEADING */
+
+        .section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 4px;
+            background-color: #f2a93b;
+            margin: 12px auto 0;
+            border-radius: 5px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #72778b;
+            margin-bottom: 40px;
+        }
+
+        /* COMMUNITY CARDS */
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+            flex: 1 1 250px;
+            max-width: 350px;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e7e8ef;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(23, 29, 53, 0.15);
+            border-color: #ffbd59;
+        }
+
+        .card:first-child {
+            border-top: 4px solid #ffbd59;
+        }
+
+        .card:last-child {
+            border-bottom: 4px solid #ffbd59;
+        }
+
+        .card:nth-child(2) {
+            background-color: #fffaf0;
+        }
+
+        .card h3 {
+            font-size: 21px;
+            margin: 18px 0 12px;
+        }
+
+        .card h3::before {
+            content: "✦ ";
+            color: #e8a12f;
+        }
+
+        .card p {
+            color: #72778b;
+            line-height: 1.7;
+        }
+
+        .card .tag::after {
+            content: " NEW";
+            color: #e63946;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            background-color: #fff0d5;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+        }
+
+        /* EVENTS SECTION */
+
+        .events {
+            background-color: #e9edf7;
+        }
+
+        .event-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .event {
+            background-color: white;
+            padding: 22px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: 0.3s;
+        }
+
+        .event:hover {
+            background-color: #fff8e9;
+            transform: translateX(8px);
+        }
+
+        .event-date {
+            background-color: #171d35;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .event-date strong {
+            display: block;
+            font-size: 23px;
+        }
+
+        .event-details h3 {
+            margin-bottom: 5px;
+        }
+
+        .event-details p {
+            color: #72778b;
+        }
+
+        .event:nth-child(2) .event-date {
+            background-color: #c17b25;
+        }
+
+        .event:nth-child(3) .event-date {
+            background-color: #405d9a;
+        }
+
+        /* JOIN SECTION */
+
+        .join-section {
+            padding: 65px 8%;
+            text-align: center;
+            background-color: #171d35;
+            color: white;
+        }
+
+        .join-section h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .join-section h2::before {
+            content: "★ ";
+            color: #ffbd59;
+        }
+
+        .join-section p {
+            color: #d4d9e8;
+            margin-bottom: 25px;
+        }
+
+        .join-form {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .join-form input {
+            flex: 1 1 250px;
+            padding: 14px;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .join-form input:focus {
+            border-color: #ffbd59;
+            box-shadow: 0 0 8px rgba(255, 189, 89, 0.5);
+        }
+
+        .join-form input::placeholder {
+            color: #999;
+        }
+
+        .join-form button {
+            background-color: #ffbd59;
+            color: #171d35;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .join-form button:hover {
+            background-color: white;
+        }
+
+        .join-form button:active {
+            transform: scale(0.95);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #101529;
+            color: #cbd0df;
+            padding: 25px 8%;
+            text-align: center;
+        }
+
+        footer p::before {
+            content: "© ";
+            color: #ffbd59;
+        }
+
+        footer a {
+            color: #ffbd59;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media screen and (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 60px 7%;
+            }
+
+            .section {
+                padding: 45px 6%;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .event {
+                align-items: flex-start;
+            }
+
+            .join-section h2 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            CAMPUS <span>CONNECT.</span>
+        </div>
+
+        <nav>
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#community">
+                Community
+            </a>
+
+            <a href="#events">
+                Events
+            </a>
+
+            <a href="#join">
+                Join Us
+            </a>
+
+        </nav>
+
+    </header>
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Your Campus. Your People. Your Community
+            </h1>
+
+            <p>
+                Connect with students, discover opportunities,
+                explore events and make your college experience memorable.
+            </p>
+
+            <a href="#community" class="button">
+                Explore Community →
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="section" id="community">
+
+        <h2 class="section-title">
+            Explore Our Community
+        </h2>
+
+        <p class="section-description">
+            Find your interests and become a part of something meaningful.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">
+                    💻
+                </div>
+
+                <h3 class="tag">
+                    Technology Club
+                </h3>
+
+                <p>
+                    Explore coding, web development, artificial intelligence
+                    and exciting technology projects with fellow students.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">
+                    🎨
+                </div>
+
+                <h3>
+                    Creative Society
+                </h3>
+
+                <p>
+                    Express your creativity through photography,
+                    graphic design, art and other creative activities.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">
+                    🚀
+                </div>
+
+                <h3>
+                    Entrepreneurship Cell
+                </h3>
+
+                <p>
+                    Turn your ideas into reality, develop business skills
+                    and connect with aspiring entrepreneurs.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section events" id="events">
+
+        <h2 class="section-title">
+            Upcoming Events
+        </h2>
+
+        <p class="section-description">
+            Discover what's happening around your campus.
+        </p>
+
+        <div class="event-list">
+
+            <div class="event">
+
+                <div class="event-date">
+
+                    <strong>12</strong>
+
+                    MAR
+
+                </div>
+
+                <div class="event-details">
+
+                    <h3>
+                        Annual Coding Competition
+                    </h3>
+
+                    <p>
+                        Showcase your programming skills and compete with
+                        talented students.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="event">
+
+                <div class="event-date">
+
+                    <strong>18</strong>
+
+                    MAR
+
+                </div>
+
+                <div class="event-details">
+
+                    <h3>
+                        Creative Design Workshop
+                    </h3>
+
+                    <p>
+                        Learn design fundamentals and create something unique.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="event">
+
+                <div class="event-date">
+
+                    <strong>25</strong>
+
+                    MAR
+
+                </div>
+
+                <div class="event-details">
+
+                    <h3>
+                        Startup Idea Showcase
+                    </h3>
+
+                    <p>
+                        Present your innovative ideas and meet young founders.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="join-section" id="join">
+
+        <h2>
+            Become A Part Of Our Community
+        </h2>
+
+        <p>
+            Stay connected and never miss an opportunity.
+        </p>
+
+        <form class="join-form">
+
+            <input type="text" placeholder="Enter your name">
+
+            <input type="email" placeholder="Enter your email">
+
+            <button type="submit">
+                Join Now →
+            </button>
+
+        </form>
+
+    </section>
+
+    <footer>
+
+        <p>
+            2026 Campus Connect. All Rights Reserved.
+        </p>
+
+        <a href="#home">
+            Back to Top ↑
+        </a>
+
+    </footer>
+
+</body>
+
+</html>

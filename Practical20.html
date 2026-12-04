@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Technova University | Official Website</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6fa;
+            color: #202b40;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        header {
+            background-color: #14213d;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #fca311;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #fca311;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 480px;
+            background: linear-gradient(120deg, #14213d, #26456d);
+            display: flex;
+            align-items: center;
+            padding: 70px 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.3rem, 5vw, 3.8rem);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #fca311;
+        }
+
+        .hero-content p {
+            color: #dbe4f0;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background-color: #fca311;
+            color: #14213d;
+            padding: 13px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background-color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ABOUT SECTION */
+
+        .section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 40px;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1 1 300px;
+        }
+
+        .about-text h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+            color: #14213d;
+        }
+
+        .about-text p {
+            color: #606b7c;
+            margin-bottom: 15px;
+        }
+
+        .about-image {
+            flex: 1 1 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* COURSES */
+
+        .courses-section {
+            background-color: #eaf0f8;
+        }
+
+        .course-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .course-card {
+            flex: 1 1 250px;
+            max-width: 350px;
+            background-color: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .course-card h3 {
+            color: #14213d;
+            margin-bottom: 12px;
+        }
+
+        .course-card p {
+            color: #6b7280;
+            margin-bottom: 18px;
+        }
+
+        .course-card a {
+            color: #c17a00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .course-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* ADMISSION SECTION */
+
+        .admission {
+            background-color: #14213d;
+            color: white;
+            text-align: center;
+            padding: 65px 8%;
+        }
+
+        .admission h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .admission p {
+            color: #dbe4f0;
+            margin-bottom: 25px;
+        }
+
+        .admission a {
+            display: inline-block;
+            background-color: #fca311;
+            color: #14213d;
+            padding: 13px 28px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .admission a:hover {
+            background-color: white;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact-container {
+            max-width: 700px;
+            margin: auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-container label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .contact-container input,
+        .contact-container textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            font-family: inherit;
+        }
+
+        .contact-container input:focus,
+        .contact-container textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .contact-container button {
+            background-color: #14213d;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .contact-container button:hover {
+            background-color: #26456d;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #0c162a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer span {
+            color: #fca311;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media screen and (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 55px 7%;
+                text-align: center;
+            }
+
+            .section {
+                padding: 50px 6%;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            .contact-container {
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            TECHNO<span>VA.</span>
+        </div>
+
+        <nav>
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+            <a href="#courses">
+                Courses
+            </a>
+
+            <a href="#admission">
+                Admissions
+            </a>
+
+            <a href="#contact">
+                Contact
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <h1>
+                    Build Your Future With <span>Knowledge.</span>
+                </h1>
+
+                <p>
+                    Discover quality education, innovative learning
+                    and endless opportunities at Technova University.
+                </p>
+
+                <a href="#courses" class="hero-button">
+                    Explore Our Courses →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+
+        <section class="section" id="about">
+
+            <h2 class="section-title">
+                About Our University
+            </h2>
+
+            <p class="section-description">
+                Empowering students through education and innovation.
+            </p>
+
+            <div class="about-content">
+
+                <div class="about-text">
+
+                    <h3>
+                        Education That Shapes Tomorrow
+                    </h3>
+
+                    <p>
+                        Technova University focuses on academic excellence,
+                        practical knowledge and the development of future
+                        professionals.
+                    </p>
+
+                    <p>
+                        Our learning environment encourages creativity,
+                        critical thinking and innovation through modern
+                        teaching methods and practical experiences.
+                    </p>
+
+                    <a href="#contact" class="hero-button">
+                        Contact University
+                    </a>
+
+                </div>
+
+                <div class="about-image">
+
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=1000" alt="University campus building">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COURSES SECTION -->
+
+        <section class="section courses-section" id="courses">
+
+            <h2 class="section-title">
+                Explore Our Programs
+            </h2>
+
+            <p class="section-description">
+                Choose a course that matches your ambitions.
+            </p>
+
+            <div class="course-container">
+
+                <div class="course-card">
+
+                    <h3>
+                        Computer Science
+                    </h3>
+
+                    <p>
+                        Learn programming, software development,
+                        artificial intelligence and modern technologies.
+                    </p>
+
+                    <a href="#contact">
+                        Learn More →
+                    </a>
+
+                </div>
+
+                <div class="course-card">
+
+                    <h3>
+                        Business Administration
+                    </h3>
+
+                    <p>
+                        Develop leadership, management and
+                        entrepreneurial skills for the business world.
+                    </p>
+
+                    <a href="#contact">
+                        Learn More →
+                    </a>
+
+                </div>
+
+                <div class="course-card">
+
+                    <h3>
+                        Electronics Engineering
+                    </h3>
+
+                    <p>
+                        Explore circuits, communication systems,
+                        electronics and emerging technologies.
+                    </p>
+
+                    <a href="#contact">
+                        Learn More →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ADMISSION SECTION -->
+
+        <section class="admission" id="admission">
+
+            <h2>
+                Begin Your Journey Today
+            </h2>
+
+            <p>
+                Take the first step towards a successful future.
+            </p>
+
+            <a href="#contact">
+                Apply For Admission →
+            </a>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+
+        <section class="section" id="contact">
+
+            <h2 class="section-title">
+                Contact Us
+            </h2>
+
+            <p class="section-description">
+                Have questions? Send us a message.
+            </p>
+
+            <div class="contact-container">
+
+                <form action="#" method="get">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                    <label for="message">
+                        Your Message
+                    </label>
+
+                    <textarea id="message" name="message" rows="4" placeholder="Write your message" required></textarea>
+
+                    <button type="submit">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 <span>Technova University.</span> All Rights Reserved.
+        </p>
+
+        <p>
+            Education Today. Innovation Tomorrow.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

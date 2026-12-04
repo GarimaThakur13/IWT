@@ -1,0 +1,1138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LUXORA | Premium Lifestyle Store</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #101010;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+            padding: 20px 7%;
+            background-color: #171717;
+            border-bottom: 1px solid #333333;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #d6b77a;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #dddddd;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d6b77a;
+        }
+
+        .nav-button {
+            background-color: #d6b77a;
+            color: #111111;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 430px;
+            padding: 90px 8%;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(110deg, #202020, #101010);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content small {
+            color: #d6b77a;
+            letter-spacing: 4px;
+            font-size: 13px;
+        }
+
+        .hero-content h1 {
+            font-family: Georgia, serif;
+            font-size: 55px;
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero-content p {
+            color: #aaaaaa;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background-color: #d6b77a;
+            color: #111111;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .hero-button:hover {
+            background-color: #f0d49a;
+        }
+
+        /* COMMON SECTION */
+
+        .section {
+            width: 86%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 75px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading small {
+            color: #d6b77a;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin-top: 10px;
+        }
+
+        .section-heading p {
+            color: #999999;
+            margin-top: 10px;
+        }
+
+        /* CATEGORY SECTION */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            min-height: 150px;
+            padding: 30px 15px;
+            background-color: #1d1d1d;
+            border: 1px solid #383838;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            border-color: #d6b77a;
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .category-card h3 {
+            font-size: 17px;
+            color: #d6b77a;
+        }
+
+        /* PRODUCT SECTION */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .product-card {
+            background-color: #1b1b1b;
+            border: 1px solid #383838;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            border-color: #d6b77a;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 230px;
+            background-color: #292929;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.06);
+        }
+
+        .product-info {
+            padding: 23px;
+        }
+
+        .product-category {
+            color: #d6b77a;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .product-info h3 {
+            font-size: 21px;
+            margin: 8px 0;
+        }
+
+        .product-info p {
+            color: #999999;
+            font-size: 14px;
+            min-height: 45px;
+        }
+
+        .rating {
+            color: #e7bd70;
+            margin: 12px 0;
+        }
+
+        .price {
+            font-size: 23px;
+            font-weight: bold;
+            color: #d6b77a;
+            margin: 12px 0;
+        }
+
+        .old-price {
+            color: #777777;
+            font-size: 14px;
+            text-decoration: line-through;
+            margin-left: 8px;
+            font-weight: normal;
+        }
+
+        .product-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #d6b77a;
+            color: #111111;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .product-button:hover {
+            background-color: #f0d49a;
+        }
+
+        /* OFFER SECTION */
+
+        .offer {
+            width: 86%;
+            max-width: 1250px;
+            margin: 20px auto;
+            padding: 65px 30px;
+            background: linear-gradient(120deg, #29251d, #171717);
+            border: 1px solid #645336;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .offer small {
+            color: #d6b77a;
+            letter-spacing: 3px;
+        }
+
+        .offer h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin: 15px 0;
+        }
+
+        .offer p {
+            color: #aaaaaa;
+            margin-bottom: 25px;
+        }
+
+        /* SERVICES SECTION */
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            padding: 30px 20px;
+            background-color: #1b1b1b;
+            border: 1px solid #383838;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .service-card span {
+            font-size: 32px;
+        }
+
+        .service-card h3 {
+            color: #d6b77a;
+            margin: 12px 0;
+        }
+
+        .service-card p {
+            color: #999999;
+            font-size: 14px;
+        }
+
+        /* NEWSLETTER */
+
+        .newsletter {
+            background-color: #1c1c1c;
+            padding: 65px 20px;
+            text-align: center;
+            border-top: 1px solid #333333;
+            border-bottom: 1px solid #333333;
+        }
+
+        .newsletter h2 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .newsletter p {
+            color: #999999;
+            margin-bottom: 22px;
+        }
+
+        .newsletter input {
+            width: 280px;
+            max-width: 100%;
+            padding: 13px;
+            background-color: #111111;
+            color: #ffffff;
+            border: 1px solid #555555;
+            border-radius: 5px;
+        }
+
+        .newsletter button {
+            padding: 13px 22px;
+            margin-left: 8px;
+            background-color: #d6b77a;
+            color: #111111;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #0a0a0a;
+            padding: 45px 8% 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 35px;
+            padding-bottom: 35px;
+        }
+
+        .footer-content h3 {
+            color: #d6b77a;
+            margin-bottom: 15px;
+        }
+
+        .footer-content p,
+        .footer-content a {
+            color: #999999;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .footer-content a {
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        .footer-content a:hover {
+            color: #d6b77a;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #333333;
+            padding-top: 20px;
+            color: #777777;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+
+            nav {
+                gap: 12px;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            .categories {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter button {
+                margin: 10px 0 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="navbar">
+
+            <div class="logo">
+                LUXORA
+            </div>
+
+            <nav>
+
+                <a href="#home">
+                    Home
+                </a>
+
+                <a href="#categories">
+                    Categories
+                </a>
+
+                <a href="#products">
+                    Products
+                </a>
+
+                <a href="#services">
+                    Services
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+            </nav>
+
+            <a href="#products" class="nav-button">
+                Shop Now
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <small>
+                    THE ART OF EVERYDAY LUXURY
+                </small>
+
+                <h1>
+                    Discover a Better Way to Shop.
+                </h1>
+
+                <p>
+                    Explore a curated collection of premium products
+                    designed to bring quality, comfort and elegance
+                    into your everyday life.
+                </p>
+
+                <a href="#products" class="hero-button">
+                    Explore Collection
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+
+        <section class="section" id="categories">
+
+            <div class="section-heading">
+
+                <small>
+                    EXPLORE COLLECTIONS
+                </small>
+
+                <h2>
+                    Shop By Category
+                </h2>
+
+                <p>
+                    Find something that matches your lifestyle.
+                </p>
+
+            </div>
+
+            <div class="categories">
+
+                <div class="category-card">
+
+                    <div class="category-icon">
+                        🎧
+                    </div>
+
+                    <h3>
+                        Electronics
+                    </h3>
+
+                </div>
+
+                <div class="category-card">
+
+                    <div class="category-icon">
+                        ⌚
+                    </div>
+
+                    <h3>
+                        Accessories
+                    </h3>
+
+                </div>
+
+                <div class="category-card">
+
+                    <div class="category-icon">
+                        👟
+                    </div>
+
+                    <h3>
+                        Fashion
+                    </h3>
+
+                </div>
+
+                <div class="category-card">
+
+                    <div class="category-icon">
+                        🏠
+                    </div>
+
+                    <h3>
+                        Home & Living
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTS -->
+
+        <section class="section" id="products">
+
+            <div class="section-heading">
+
+                <small>
+                    OUR COLLECTION
+                </small>
+
+                <h2>
+                    Featured Products
+                </h2>
+
+                <p>
+                    Discover products selected for quality and style.
+                </p>
+
+            </div>
+
+            <div class="products">
+
+                <!-- PRODUCT 1 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700" alt="Wireless headphones">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small class="product-category">
+                            ELECTRONICS
+                        </small>
+
+                        <h3>
+                            Wireless Headphones
+                        </h3>
+
+                        <p>
+                            Enjoy immersive sound and comfortable
+                            listening throughout the day.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★★
+                        </div>
+
+                        <div class="price">
+                            ₹4,999
+                            <span class="old-price">₹6,499</span>
+                        </div>
+
+                        <button class="product-button">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 2 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700" alt="Classic wristwatch">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small class="product-category">
+                            ACCESSORIES
+                        </small>
+
+                        <h3>
+                            Classic Wristwatch
+                        </h3>
+
+                        <p>
+                            A timeless design that adds elegance
+                            to every occasion.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★★
+                        </div>
+
+                        <div class="price">
+                            ₹3,499
+                            <span class="old-price">₹4,999</span>
+                        </div>
+
+                        <button class="product-button">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 3 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700" alt="Sports shoes">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small class="product-category">
+                            FASHION
+                        </small>
+
+                        <h3>
+                            Premium Sports Shoes
+                        </h3>
+
+                        <p>
+                            Designed for comfort, movement
+                            and everyday performance.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★☆
+                        </div>
+
+                        <div class="price">
+                            ₹2,999
+                            <span class="old-price">₹3,999</span>
+                        </div>
+
+                        <button class="product-button">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 4 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=700" alt="Modern chair">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small class="product-category">
+                            HOME & LIVING
+                        </small>
+
+                        <h3>
+                            Modern Lounge Chair
+                        </h3>
+
+                        <p>
+                            Minimal design with a comfortable
+                            and elegant finish.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★★
+                        </div>
+
+                        <div class="price">
+                            ₹8,499
+                            <span class="old-price">₹10,999</span>
+                        </div>
+
+                        <button class="product-button">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 5 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=700" alt="Smartwatch">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small class="product-category">
+                            TECHNOLOGY
+                        </small>
+
+                        <h3>
+                            Smart Watch
+                        </h3>
+
+                        <p>
+                            Stay connected with a modern
+                            smartwatch built for daily life.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★☆
+                        </div>
+
+                        <div class="price">
+                            ₹5,499
+                            <span class="old-price">₹6,999</span>
+                        </div>
+
+                        <button class="product-button">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 6 -->
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=700" alt="Vintage camera">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <small class="product-category">
+                            ELECTRONICS
+                        </small>
+
+                        <h3>
+                            Classic Digital Camera
+                        </h3>
+
+                        <p>
+                            Capture your favourite moments
+                            with style and clarity.
+                        </p>
+
+                        <div class="rating">
+                            ★★★★★
+                        </div>
+
+                        <div class="price">
+                            ₹12,999
+                            <span class="old-price">₹15,499</span>
+                        </div>
+
+                        <button class="product-button">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPECIAL OFFER -->
+
+        <section class="offer">
+
+            <small>
+                LIMITED TIME OFFER
+            </small>
+
+            <h2>
+                A Little More Luxury.
+            </h2>
+
+            <p>
+                Discover selected products at special prices.
+                Give your everyday essentials an upgrade.
+            </p>
+
+            <a href="#products" class="hero-button">
+                Explore Offers
+            </a>
+
+        </section>
+
+
+        <!-- SERVICES -->
+
+        <section class="section" id="services">
+
+            <div class="section-heading">
+
+                <small>
+                    THE LUXORA EXPERIENCE
+                </small>
+
+                <h2>
+                    Shopping Made Better
+                </h2>
+
+                <p>
+                    Quality products and a shopping experience
+                    you can rely on.
+                </p>
+
+            </div>
+
+            <div class="services">
+
+                <div class="service-card">
+
+                    <span>
+                        🚚
+                    </span>
+
+                    <h3>
+                        Free Delivery
+                    </h3>
+
+                    <p>
+                        Enjoy convenient delivery on
+                        eligible orders.
+                    </p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <span>
+                        🔒
+                    </span>
+
+                    <h3>
+                        Secure Payments
+                    </h3>
+
+                    <p>
+                        Shop with confidence through
+                        secure payment methods.
+                    </p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <span>
+                        ↩
+                    </span>
+
+                    <h3>
+                        Easy Returns
+                    </h3>
+
+                    <p>
+                        Simple return support on
+                        eligible purchases.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NEWSLETTER -->
+
+        <section class="newsletter" id="contact">
+
+            <h2>
+                Stay in the Loop
+            </h2>
+
+            <p>
+                Get updates about new collections and special offers.
+            </p>
+
+            <form>
+
+                <input type="email" placeholder="Enter your email" required>
+
+                <button type="submit">
+                    Subscribe
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <h3 class="logo">
+                    LUXORA
+                </h3>
+
+                <p>
+                    A destination for thoughtfully selected
+                    products, modern design and everyday luxury.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <a href="#home">
+                    Home
+                </a>
+
+                <a href="#categories">
+                    Categories
+                </a>
+
+                <a href="#products">
+                    Products
+                </a>
+
+                <a href="#services">
+                    Services
+                </a>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Customer Support
+                </h3>
+
+                <a href="#contact">
+                    Contact Us
+                </a>
+
+                <a href="#contact">
+                    Help Centre
+                </a>
+
+                <a href="#contact">
+                    Return Policy
+                </a>
+
+                <a href="#contact">
+                    Privacy Policy
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>
+                © 2026 LUXORA. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

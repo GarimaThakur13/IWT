@@ -1,0 +1,1479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Urban Plate | Food Menu</title>
+
+    <style>
+
+        /* GENERAL STYLING */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #faf8f4;
+            color: #252525;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        header {
+            background-color: #ffffff;
+            padding: 18px 7%;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            color: #b94b30;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333333;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #b94b30;
+        }
+
+        .nav-button {
+            background-color: #b94b30;
+            color: #ffffff;
+            padding: 11px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 480px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background-color: #241b17;
+            color: #ffffff;
+        }
+
+        .hero-content {
+            flex: 1 1 350px;
+            max-width: 570px;
+        }
+
+        .hero-content small {
+            color: #e7a17d;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .hero-content h1 {
+            font-family: Georgia, serif;
+            font-size: 55px;
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero-content p {
+            color: #d1c5bd;
+            margin-bottom: 28px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background-color: #b94b30;
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero-image {
+            flex: 1 1 350px;
+            min-height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            width: 88%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 75px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading small {
+            color: #b94b30;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: #777777;
+        }
+
+        /* CATEGORY SECTION */
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .category-card {
+            flex: 1 1 180px;
+            max-width: 230px;
+            min-height: 145px;
+            padding: 25px 15px;
+            background-color: #ffffff;
+            border: 1px solid #eeeeee;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            border-color: #b94b30;
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 35px;
+            margin-bottom: 8px;
+        }
+
+        .category-card h3 {
+            font-size: 16px;
+        }
+
+        /* MENU FILTER LINKS */
+
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .filter {
+            padding: 10px 22px;
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 30px;
+            color: #333333;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .filter.active,
+        .filter:hover {
+            background-color: #b94b30;
+            color: #ffffff;
+            border-color: #b94b30;
+        }
+
+        /* FOOD MENU */
+
+        .food-menu {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .food-card {
+            flex: 1 1 280px;
+            max-width: 380px;
+            background-color: #ffffff;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.09);
+        }
+
+        .food-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .food-card:hover .food-image img {
+            transform: scale(1.06);
+        }
+
+        .food-info {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .food-type {
+            color: #b94b30;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .food-info h3 {
+            font-size: 21px;
+            margin: 8px 0;
+        }
+
+        .food-description {
+            color: #777777;
+            font-size: 14px;
+            flex-grow: 1;
+        }
+
+        .food-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .food-price {
+            color: #b94b30;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .order-button {
+            background-color: #b94b30;
+            color: #ffffff;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .order-button:hover {
+            background-color: #8f3521;
+        }
+
+        /* SPECIAL OFFER */
+
+        .offer {
+            width: 88%;
+            max-width: 1250px;
+            margin: 20px auto;
+            padding: 65px 25px;
+            background-color: #2c201a;
+            color: #ffffff;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .offer small {
+            color: #e7a17d;
+            letter-spacing: 3px;
+        }
+
+        .offer h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin: 12px 0;
+        }
+
+        .offer p {
+            color: #d1c5bd;
+            margin-bottom: 22px;
+        }
+
+        /* SERVICES */
+
+        .services {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .service-card {
+            flex: 1 1 220px;
+            padding: 28px 20px;
+            background-color: #ffffff;
+            border: 1px solid #eeeeee;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .service-card span {
+            font-size: 32px;
+        }
+
+        .service-card h3 {
+            color: #b94b30;
+            margin: 12px 0;
+        }
+
+        .service-card p {
+            color: #777777;
+            font-size: 14px;
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 45px;
+            flex-wrap: wrap;
+        }
+
+        .about-image {
+            flex: 1 1 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .about-content {
+            flex: 1 1 300px;
+        }
+
+        .about-content h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin-bottom: 18px;
+        }
+
+        .about-content p {
+            color: #777777;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #241b17;
+            color: #ffffff;
+            padding: 50px 8% 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 35px;
+            padding-bottom: 35px;
+        }
+
+        .footer-column {
+            flex: 1 1 200px;
+        }
+
+        .footer-column h3 {
+            color: #e7a17d;
+            margin-bottom: 15px;
+        }
+
+        .footer-column p,
+        .footer-column a {
+            color: #c1b7b0;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .footer-column a {
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        .footer-column a:hover {
+            color: #ffffff;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #493a32;
+            padding-top: 20px;
+            color: #a99c93;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 800px) {
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .navbar {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .section {
+                width: 92%;
+                padding: 55px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .hero {
+                padding: 60px 6%;
+            }
+
+            .hero-content h1 {
+                font-size: 35px;
+            }
+
+            .food-card {
+                flex-basis: 100%;
+            }
+
+            .offer h2 {
+                font-size: 29px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="navbar">
+
+            <div class="logo">
+                THE URBAN PLATE
+            </div>
+
+            <nav>
+
+                <a href="#home">
+                    Home
+                </a>
+
+                <a href="#categories">
+                    Categories
+                </a>
+
+                <a href="#menu">
+                    Menu
+                </a>
+
+                <a href="#about">
+                    About
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+            </nav>
+
+            <a href="#menu" class="nav-button">
+                Order Now
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <small>
+                    FRESHLY PREPARED • BEAUTIFULLY SERVED
+                </small>
+
+                <h1>
+                    Good Food. Great Moments.
+                </h1>
+
+                <p>
+                    Discover delicious flavours, fresh ingredients
+                    and unforgettable meals prepared with care.
+                    Your next favourite dish is waiting for you.
+                </p>
+
+                <a href="#menu" class="hero-button">
+                    Explore Our Menu
+                </a>
+
+            </div>
+
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000"
+                    alt="Freshly prepared pizza"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOD CATEGORIES -->
+
+        <section class="section" id="categories">
+
+            <div class="section-heading">
+
+                <small>
+                    WHAT ARE YOU CRAVING?
+                </small>
+
+                <h2>
+                    Explore Categories
+                </h2>
+
+                <p>
+                    Something delicious for every mood.
+                </p>
+
+            </div>
+
+            <div class="categories">
+
+                <div class="category-card">
+
+                    <div class="category-icon">
+                        🍕
+                    </div>
+
+                    <h3>
+                        Pizza
+                    </h3>
+
+                </div>
+
+                <div class="category-card">
+
+                    <div class="category-icon">
+                        🍔
+                    </div>
+
+                    <h3>
+                        Burgers
+                    </h3>
+
+                </div>
+
+                <div class="category-card">
+
+                    <div class="category-icon">
+                        🍝
+                    </div>
+
+                    <h3>
+                        Pasta
+                    </h3>
+
+                </div>
+
+                <div class="category-card">
+
+                    <div class="category-icon">
+                        🍰
+                    </div>
+
+                    <h3>
+                        Desserts
+                    </h3>
+
+                </div>
+
+                <div class="category-card">
+
+                    <div class="category-icon">
+                        🥗
+                    </div>
+
+                    <h3>
+                        Healthy Food
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOD MENU -->
+
+        <section class="section" id="menu">
+
+            <div class="section-heading">
+
+                <small>
+                    OUR SPECIALITIES
+                </small>
+
+                <h2>
+                    Discover Our Menu
+                </h2>
+
+                <p>
+                    Fresh ingredients. Amazing flavours. Made for you.
+                </p>
+
+            </div>
+
+
+            <div class="menu-filters">
+
+                <a href="#menu" class="filter active">
+                    All
+                </a>
+
+                <a href="#pizza" class="filter">
+                    Pizza
+                </a>
+
+                <a href="#burgers" class="filter">
+                    Burgers
+                </a>
+
+                <a href="#pasta" class="filter">
+                    Pasta
+                </a>
+
+                <a href="#desserts" class="filter">
+                    Desserts
+                </a>
+
+            </div>
+
+
+            <div class="food-menu">
+
+                <!-- FOOD 1 -->
+
+                <article class="food-card" id="pizza">
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700"
+                            alt="Margherita pizza"
+                        >
+
+                    </div>
+
+                    <div class="food-info">
+
+                        <span class="food-type">
+                            ITALIAN SPECIAL
+                        </span>
+
+                        <h3>
+                            Margherita Pizza
+                        </h3>
+
+                        <p class="food-description">
+                            Classic pizza topped with fresh mozzarella,
+                            basil and rich tomato sauce.
+                        </p>
+
+                        <div class="food-bottom">
+
+                            <span class="food-price">
+                                ₹299
+                            </span>
+
+                            <button class="order-button">
+                                Order Now
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOOD 2 -->
+
+                <article class="food-card" id="burgers">
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"
+                            alt="Classic cheeseburger"
+                        >
+
+                    </div>
+
+                    <div class="food-info">
+
+                        <span class="food-type">
+                            CUSTOMER FAVOURITE
+                        </span>
+
+                        <h3>
+                            Classic Cheeseburger
+                        </h3>
+
+                        <p class="food-description">
+                            Juicy burger with melted cheese,
+                            crisp lettuce and special sauce.
+                        </p>
+
+                        <div class="food-bottom">
+
+                            <span class="food-price">
+                                ₹249
+                            </span>
+
+                            <button class="order-button">
+                                Order Now
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOOD 3 -->
+
+                <article class="food-card" id="pasta">
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700"
+                            alt="Creamy pasta"
+                        >
+
+                    </div>
+
+                    <div class="food-info">
+
+                        <span class="food-type">
+                            CHEF'S SPECIAL
+                        </span>
+
+                        <h3>
+                            Creamy Alfredo Pasta
+                        </h3>
+
+                        <p class="food-description">
+                            Creamy white sauce pasta with herbs,
+                            cheese and fresh ingredients.
+                        </p>
+
+                        <div class="food-bottom">
+
+                            <span class="food-price">
+                                ₹279
+                            </span>
+
+                            <button class="order-button">
+                                Order Now
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOOD 4 -->
+
+                <article class="food-card">
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700"
+                            alt="Fresh vegetable salad"
+                        >
+
+                    </div>
+
+                    <div class="food-info">
+
+                        <span class="food-type">
+                            HEALTHY CHOICE
+                        </span>
+
+                        <h3>
+                            Garden Fresh Salad
+                        </h3>
+
+                        <p class="food-description">
+                            A refreshing mix of fresh vegetables,
+                            greens and delicious dressing.
+                        </p>
+
+                        <div class="food-bottom">
+
+                            <span class="food-price">
+                                ₹199
+                            </span>
+
+                            <button class="order-button">
+                                Order Now
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOOD 5 -->
+
+                <article class="food-card">
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700"
+                            alt="Loaded vegetable pizza"
+                        >
+
+                    </div>
+
+                    <div class="food-info">
+
+                        <span class="food-type">
+                            SIGNATURE DISH
+                        </span>
+
+                        <h3>
+                            Loaded Veggie Pizza
+                        </h3>
+
+                        <p class="food-description">
+                            Loaded with colourful vegetables,
+                            cheese and a crispy crust.
+                        </p>
+
+                        <div class="food-bottom">
+
+                            <span class="food-price">
+                                ₹349
+                            </span>
+
+                            <button class="order-button">
+                                Order Now
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOOD 6 -->
+
+                <article class="food-card">
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"
+                            alt="Chocolate cake"
+                        >
+
+                    </div>
+
+                    <div class="food-info">
+
+                        <span class="food-type">
+                            SWEET TREATS
+                        </span>
+
+                        <h3>
+                            Chocolate Cake
+                        </h3>
+
+                        <p class="food-description">
+                            Rich chocolate layers with smooth
+                            cream and a delicious finish.
+                        </p>
+
+                        <div class="food-bottom">
+
+                            <span class="food-price">
+                                ₹179
+                            </span>
+
+                            <button class="order-button">
+                                Order Now
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOOD 7 -->
+
+                <article class="food-card">
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=700"
+                            alt="Double burger"
+                        >
+
+                    </div>
+
+                    <div class="food-info">
+
+                        <span class="food-type">
+                            HOUSE SPECIAL
+                        </span>
+
+                        <h3>
+                            Double Cheese Burger
+                        </h3>
+
+                        <p class="food-description">
+                            Double layers of cheese and a delicious
+                            burger patty with fresh toppings.
+                        </p>
+
+                        <div class="food-bottom">
+
+                            <span class="food-price">
+                                ₹329
+                            </span>
+
+                            <button class="order-button">
+                                Order Now
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOOD 8 -->
+
+                <article class="food-card">
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=700"
+                            alt="Italian pasta"
+                        >
+
+                    </div>
+
+                    <div class="food-info">
+
+                        <span class="food-type">
+                            ITALIAN FAVOURITE
+                        </span>
+
+                        <h3>
+                            Classic Italian Pasta
+                        </h3>
+
+                        <p class="food-description">
+                            Perfectly cooked pasta with aromatic
+                            herbs and a rich tomato sauce.
+                        </p>
+
+                        <div class="food-bottom">
+
+                            <span class="food-price">
+                                ₹259
+                            </span>
+
+                            <button class="order-button">
+                                Order Now
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- FOOD 9 -->
+
+                <article class="food-card" id="desserts">
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700"
+                            alt="Strawberry dessert"
+                        >
+
+                    </div>
+
+                    <div class="food-info">
+
+                        <span class="food-type">
+                            DESSERT SPECIAL
+                        </span>
+
+                        <h3>
+                            Strawberry Delight
+                        </h3>
+
+                        <p class="food-description">
+                            A delightful dessert with fresh
+                            strawberries and smooth cream.
+                        </p>
+
+                        <div class="food-bottom">
+
+                            <span class="food-price">
+                                ₹189
+                            </span>
+
+                            <button class="order-button">
+                                Order Now
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPECIAL OFFER -->
+
+        <section class="offer">
+
+            <small>
+                LIMITED TIME OFFER
+            </small>
+
+            <h2>
+                Good Food Deserves a Great Deal!
+            </h2>
+
+            <p>
+                Enjoy a special discount on selected menu favourites.
+            </p>
+
+            <a href="#menu" class="hero-button">
+                Explore the Menu
+            </a>
+
+        </section>
+
+
+        <!-- ABOUT RESTAURANT -->
+
+        <section class="section" id="about">
+
+            <div class="about">
+
+                <div class="about-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900"
+                        alt="Restaurant dining experience"
+                    >
+
+                </div>
+
+                <div class="about-content">
+
+                    <small class="food-type">
+                        OUR STORY
+                    </small>
+
+                    <h2>
+                        Made with Passion. Served with Love.
+                    </h2>
+
+                    <p>
+                        At The Urban Plate, we believe great food
+                        brings people together. Every dish is
+                        prepared with care and attention to flavour.
+                    </p>
+
+                    <p>
+                        From fresh ingredients to welcoming service,
+                        our goal is to make every meal memorable.
+                    </p>
+
+                    <a href="#menu" class="hero-button">
+                        View Our Menu
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <small>
+                    WHY CHOOSE US
+                </small>
+
+                <h2>
+                    More Than Just Food
+                </h2>
+
+                <p>
+                    We make every dining experience special.
+                </p>
+
+            </div>
+
+            <div class="services">
+
+                <div class="service-card">
+
+                    <span>
+                        🥬
+                    </span>
+
+                    <h3>
+                        Fresh Ingredients
+                    </h3>
+
+                    <p>
+                        Carefully selected ingredients
+                        for delicious meals.
+                    </p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <span>
+                        👨‍🍳
+                    </span>
+
+                    <h3>
+                        Expert Chefs
+                    </h3>
+
+                    <p>
+                        Thoughtfully prepared dishes
+                        with attention to detail.
+                    </p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <span>
+                        🚚
+                    </span>
+
+                    <h3>
+                        Quick Delivery
+                    </h3>
+
+                    <p>
+                        Enjoy your favourite food
+                        delivered conveniently.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+
+        <section class="section" id="contact">
+
+            <div class="section-heading">
+
+                <small>
+                    GET IN TOUCH
+                </small>
+
+                <h2>
+                    Visit The Urban Plate
+                </h2>
+
+                <p>
+                    Good food and good company are always welcome.
+                </p>
+
+            </div>
+
+            <div class="services">
+
+                <div class="service-card">
+
+                    <span>
+                        📍
+                    </span>
+
+                    <h3>
+                        Location
+                    </h3>
+
+                    <p>
+                        Your City, India
+                    </p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <span>
+                        🕒
+                    </span>
+
+                    <h3>
+                        Opening Hours
+                    </h3>
+
+                    <p>
+                        Monday – Sunday
+                        10:00 AM – 11:00 PM
+                    </p>
+
+                </div>
+
+                <div class="service-card">
+
+                    <span>
+                        📞
+                    </span>
+
+                    <h3>
+                        Contact
+                    </h3>
+
+                    <p>
+                        +91 98765 43210
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer id="contact">
+
+        <div class="footer-content">
+
+            <div class="footer-column">
+
+                <h3>
+                    THE URBAN PLATE
+                </h3>
+
+                <p>
+                    Bringing people together through
+                    delicious food and memorable experiences.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>
+                    Explore
+                </h3>
+
+                <a href="#home">
+                    Home
+                </a>
+
+                <a href="#categories">
+                    Categories
+                </a>
+
+                <a href="#menu">
+                    Food Menu
+                </a>
+
+                <a href="#about">
+                    About Us
+                </a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>
+                    Follow Us
+                </h3>
+
+                <a href="#">
+                    Instagram
+                </a>
+
+                <a href="#">
+                    Facebook
+                </a>
+
+                <a href="#">
+                    YouTube
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>
+                © 2026 The Urban Plate. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
