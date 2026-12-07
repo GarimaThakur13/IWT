@@ -1,0 +1,234 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f7fc;
+    color: #18233b;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background-color: #111b35;
+}
+
+.navbar-brand {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.navbar-brand span {
+    color: #8c7cff;
+}
+
+.navbar .nav-link {
+    color: #dce2f5;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: #a99cff;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: linear-gradient(120deg, #111b35, #293c70);
+    color: white;
+    padding: 90px 0;
+}
+
+.hero h1 {
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #a99cff;
+}
+
+.hero p {
+    color: #d3d9ed;
+    line-height: 1.9;
+}
+
+.hero img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.btn-purple {
+    background-color: #8978ff;
+    color: white;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.btn-purple:hover {
+    background-color: #6c59e8;
+    color: white;
+}
+
+/* SECTION HEADINGS */
+
+.section-label {
+    color: #7866e9;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-title {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+/* TECHNOLOGY CARDS */
+
+.tech-card {
+    background-color: white;
+    border: 1px solid #e8eaf2;
+    border-radius: 15px;
+    transition: 0.3s;
+    height: 100%;
+}
+
+.tech-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(40, 50, 100, 0.12);
+}
+
+.tech-icon {
+    width: 65px;
+    height: 65px;
+    background-color: #efedff;
+    color: #7866e9;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.tech-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.tech-card p {
+    color: #747d91;
+    line-height: 1.7;
+}
+
+/* FEATURE SECTION */
+
+.feature-section {
+    background-color: #eaeaff;
+}
+
+.feature-image {
+    width: 100%;
+    border-radius: 18px;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+}
+
+.feature-list li {
+    margin-bottom: 16px;
+    color: #46516b;
+}
+
+.feature-list li::before {
+    content: "✓";
+    color: #7866e9;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+/* STATISTICS */
+
+.stat-box {
+    background-color: #111b35;
+    color: white;
+    border-radius: 13px;
+}
+
+.stat-box h2 {
+    color: #a99cff;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.stat-box p {
+    color: #c8d0e6;
+}
+
+/* NEWS CARDS */
+
+.news-card {
+    background-color: white;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(30, 40, 80, 0.06);
+}
+
+.news-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.news-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.news-card p {
+    color: #747d91;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.news-link {
+    color: #7866e9;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* CALL TO ACTION */
+
+.cta {
+    background: linear-gradient(120deg, #293c70, #111b35);
+    color: white;
+    border-radius: 18px;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #111b35;
+    color: #c8d0e6;
+}
+
+footer h3 {
+    color: white;
+    font-size: 22px;
+}
+
+footer a {
+    color: #c8d0e6;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #a99cff;
+}
