@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chitkara Student Portal</title>
+</head>
+
+<body>
+    <header>
+        <center>
+            <h1>🎓 CHITKARA STUDENT PORTAL</h1>
+            <h3>Your Gateway to Learning and Success</h3>
+            <p>Learn | Explore | Achieve</p>
+        </center>
+    </header>
+    <hr>
+    <nav aria-label="Main Navigation">
+        <center>
+            <a href="#home">Home</a> |
+            <a href="#dashboard">Dashboard</a> |
+            <a href="#academics">Academics</a> |
+            <a href="#announcements">Announcements</a> |
+            <a href="#registration">Registration</a> |
+            <a href="#feedback">Feedback</a>
+        </center>
+    </nav>
+    <hr>
+    <main id="home">
+        <section>
+            <center>
+                <h2>Welcome to Your Student Portal!</h2>
+                <p>
+                    Your one-stop destination for academic updates,
+                    college activities and student information.
+                </p>
+                <img src="images.jpeg"
+                alt="Chitkara University Campus"
+                width="500">
+                <p>
+                    Explore your academic journey and stay
+                    connected with your university.
+                </p>
+            </center>
+        </section>
+
+        <hr>
+        <section id="dashboard">
+            <h2>📊 Student Dashboard</h2>
+            <table border="1" cellpadding="10" width="100%">
+                <tr>
+                    <th>Student Details</th>
+                    <th>Information</th>
+                </tr>
+                <tr>
+                    <td>Name</td>
+                    <td>Garima Thakur</td>
+                </tr>
+                <tr>
+                    <td>Course</td>
+                    <td>B.Tech Computer Science Engineering</td>
+                </tr>
+                <tr>
+                    <td>Academic Year</td>
+                    <td>First Year</td>
+                </tr>
+                <tr>
+                    <td>Department</td>
+                    <td>Computer Science</td>
+                </tr>
+                <tr>
+                    <td>Status</td>
+                    <td>Active Student</td>
+                </tr>
+            </table>
+        </section>
+        <hr>
+        <section id="academics">
+            <h2>📚 Academic Information</h2>
+            <h3>Current Semester Subjects</h3>
+            <ul>
+                <li>Programming in C</li>
+                <li>Web Technologies</li>
+                <li>Mathematics</li>
+                <li>Fundamentals of Computer Science</li>
+                <li>Linux and Operating Systems</li>
+            </ul>
+            <h3>Weekly Timetable</h3>
+            <table border="1" cellpadding="8">
+                <tr>
+                    <th>Day</th>
+                    <th>Subject</th>
+                    <th>Time</th>
+                </tr>
+                <tr>
+                    <td>Monday</td>
+                    <tkud>C Programming</td>
+                    <td>9:00 AM</td>
+                </tr>
+
+                <tr>
+                    <td>Tuesday</td>
+                    <td>Mathematics</td>
+                    <td>10:00 AM</td>
+                </tr>
+
+                <tr>
+                    <td>Wednesday</td>
+                    <td>Web Technologies</td>
+                    <td>11:00 AM</td>
+                </tr>
+
+                <tr>
+                    <td>Thursday</td>
+                    <td>Linux Lab</td>
+                    <td>12:00 PM</td>
+                </tr>
+
+            </table>
+
+            <p>
+                <button type="button">View Full Timetable</button>
+            </p>
+
+        </section>
+
+        <hr>
+
+        <!-- Announcements -->
+
+        <section id="announcements">
+
+            <h2>📢 Latest Announcements</h2>
+
+            <article>
+                <h3>Examination Updates</h3>
+                <p>Students are advised to check their examination schedules.</p>
+            </article>
+
+            <article>
+                <h3>Technical Workshop</h3>
+                <p>Registration is open for the upcoming technical workshop.</p>
+            </article>
+
+            <article>
+                <h3>Annual College Fest</h3>
+                <p>Get ready to participate in exciting college activities!</p>
+            </article>
+
+        </section>
+
+        <hr>
+
+        <!-- Registration Form -->
+
+        <section id="registration">
+
+            <h2>📝 Student Registration</h2>
+
+            <p>Enter your details to register for college activities.</p>
+
+            <form action="#" method="post">
+
+                <fieldset>
+
+                    <legend>Personal Information</legend>
+
+                    <p>
+                        <label for="name">Full Name:</label><br>
+                        <input type="text" id="name"
+                        name="name" placeholder="Enter your name"
+                        required>
+                    </p>
+
+                    <p>
+                        <label for="email">Email Address:</label><br>
+                        <input type="email" id="email"
+                        name="email" placeholder="Enter your email"
+                        required>
+                    </p>
+
+                    <p>
+                        <label for="roll">Student ID:</label><br>
+                        <input type="text" id="roll"
+                        name="roll" placeholder="Enter student ID"
+                        required>
+                    </p>
+
+                    <p>
+                        <label for="course">Select Course:</label><br>
+
+                        <select id="course" name="course">
+                            <option>B.Tech CSE</option>
+                            <option>B.Tech CSE AI</option>
+                            <option>B.Tech IT</option>
+                            <option>B.Tech ECE</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label>Select Your Interests:</label><br>
+
+                        <input type="checkbox" name="interest" value="Coding">
+                        Coding Competition<br>
+
+                        <input type="checkbox" name="interest" value="Sports">
+                        Sports Activities<br>
+
+                        <input type="checkbox" name="interest" value="Cultural">
+                        Cultural Events<br>
+
+                    </p>
+
+                    <button type="submit">Submit Registration</button>
+
+                    <button type="reset">Clear Form</button>
+
+                </fieldset>
+
+            </form>
+
+        </section>
+
+        <hr>
+
+        <!-- Feedback Section -->
+
+        <section id="feedback">
+
+            <h2>💬 Share Your Feedback</h2>
+
+            <p>
+                Your opinions and suggestions help us
+                improve the student experience.
+            </p>
+
+            <form action="#" method="post">
+
+                <fieldset>
+
+                    <legend>Feedback Form</legend>
+
+                    <p>
+                        <label for="studentname">Your Name:</label><br>
+                        <input type="text" id="studentname"
+                        name="studentname" placeholder="Enter your name">
+                    </p>
+
+                    <p>
+                        <label for="rating">Rate Your Experience:</label><br>
+
+                        <select id="rating" name="rating">
+                            <option>Select Rating</option>
+                            <option>Excellent</option>
+                            <option>Very Good</option>
+                            <option>Good</option>
+                            <option>Average</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="message">Your Suggestions:</label><br>
+
+                        <textarea id="message" name="message"
+                        rows="5" cols="40"
+                        placeholder="Write your feedback here..."></textarea>
+                    </p>
+
+                    <button type="submit">Submit Feedback</button>
+
+                </fieldset>
+
+            </form>
+
+            <p><b>Thank you for sharing your valuable feedback!</b></p>
+
+        </section>
+
+    </main>
+
+    <hr>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <center>
+
+            <h3>CHITKARA STUDENT PORTAL</h3>
+
+            <p>Connecting Students, Knowledge and Opportunities.</p>
+
+            <p>
+                <a href="#home">Back to Top ↑</a>
+            </p>
+
+            <p>Contact: studentportal@example.com</p>
+
+            <p><small>© 2026 Chitkara University. All Rights Reserved.</small></p>
+
+        </center>
+
+    </footer>
+
+</body>
+</html>
