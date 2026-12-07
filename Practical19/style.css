@@ -1,0 +1,202 @@
+body {
+    background-color: #f4f6fb;
+    font-family: Arial, sans-serif;
+    color: #202b45;
+}
+
+.navbar {
+    background-color: #172554;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar-brand span {
+    color: #60a5fa;
+}
+
+.navbar .nav-link {
+    color: #dbeafe;
+    margin-left: 12px;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #60a5fa;
+}
+
+.welcome-section {
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 45px;
+    border-radius: 16px;
+}
+
+.welcome-section h1 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.welcome-section p {
+    color: #dbeafe;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 14px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+}
+
+.blue {
+    background-color: #dbeafe;
+}
+
+.green {
+    background-color: #dcfce7;
+}
+
+.orange {
+    background-color: #ffedd5;
+}
+
+.purple {
+    background-color: #f3e8ff;
+}
+
+.section-title {
+    font-weight: bold;
+    font-size: 23px;
+}
+
+.course-card {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+}
+
+.course-top {
+    padding: 22px;
+    color: white;
+}
+
+.course-one {
+    background: linear-gradient(120deg, #2563eb, #60a5fa);
+}
+
+.course-two {
+    background: linear-gradient(120deg, #7c3aed, #a78bfa);
+}
+
+.course-three {
+    background: linear-gradient(120deg, #059669, #34d399);
+}
+
+.course-icon {
+    font-size: 35px;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 10px;
+}
+
+.content-card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.announcement {
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.announcement:last-child {
+    border-bottom: none;
+}
+
+.announcement h6 {
+    font-weight: bold;
+}
+
+.announcement small {
+    color: #64748b;
+}
+
+.event-date {
+    min-width: 55px;
+    text-align: center;
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.form-control,
+.form-select {
+    padding: 11px;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.12);
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+footer {
+    background-color: #172554;
+    color: #cbd5e1;
+    padding: 25px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+@media screen and (max-width: 576px) {
+
+    .welcome-section {
+        padding: 28px;
+    }
+
+    .welcome-section h1 {
+        font-size: 25px;
+    }
+
+}
