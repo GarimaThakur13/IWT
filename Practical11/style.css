@@ -1,0 +1,104 @@
+/* ==========================================================
+   EXTERNAL CSS  (style.css) - linked from index.html
+   ========================================================== */
+
+/* ---- UNIVERSAL selector ---- */
+* { box-sizing: border-box; }
+
+/* ---- ELEMENT selectors + COLORS (named, hex, rgb, rgba, hsl) ---- */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* font stack */
+  font-size: 1rem;              /* rem unit */
+  line-height: 1.6;             /* unitless */
+  color: #1d2b3a;               /* hex */
+  background-color: #f4f7fa;
+}
+
+/* ---- GROUP selector: h1, h2, h3 share rules ---- */
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: rgb(18, 52, 86);       /* rgb */
+}
+h1 { font-size: 2.5rem; letter-spacing: 0.05em; text-transform: capitalize; }
+h2 { font-size: 1.75rem; border-bottom: 3px solid hsl(200, 70%, 45%); padding-bottom: 0.25em; } /* hsl */
+h3 { font-size: 1.25rem; font-style: italic; }
+
+p { max-width: 65ch; }          /* ch unit */
+
+/* ---- CLASS selectors ---- */
+.site-header {
+  background-color: rgb(18, 52, 86);
+  color: white;                 /* named color */
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.site-header h1 { color: white; margin: 0 0 0.25em; }   /* DESCENDANT selector */
+.site-header p  { margin: 0 auto; color: #cfe3f5; }
+
+.container { width: 90%; max-width: 900px; margin: 0 auto; }  /* % and px units */
+
+.card {
+  background: white;
+  border: 1px solid rgba(18, 52, 86, 0.2);  /* rgba: transparency */
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+/* ---- ID selector ---- */
+#units-box {
+  background-color: hsl(45, 100%, 92%);
+  border-left: 6px solid hsl(45, 90%, 50%);
+}
+
+/* ---- CHILD selector (>) : only direct children ---- */
+.card > h2:first-child { margin-top: 0; }
+
+/* ---- ADJACENT SIBLING selector (+) ---- */
+h2 + p { font-size: 1.1rem; }
+
+/* ---- ATTRIBUTE selector ---- */
+a[href^="https"] { color: #0b6e4f; font-weight: 600; }
+
+/* ---- PSEUDO-CLASSES ---- */
+a { color: #0b5cad; text-decoration: none; }
+a:hover { text-decoration: underline wavy; }
+li:nth-child(odd) { background-color: #eef4fa; }
+li:last-child { font-weight: bold; }
+
+/* ---- PSEUDO-ELEMENTS ---- */
+.lead::first-letter { font-size: 3em; float: left; line-height: 1; padding-right: 0.1em; color: hsl(200, 70%, 45%); }
+.note::before { content: "Note: "; font-weight: bold; color: crimson; }
+
+/* ---- TYPOGRAPHY & TEXT utility classes ---- */
+.bold      { font-weight: 700; }
+.italic    { font-style: italic; }
+.upper     { text-transform: uppercase; letter-spacing: 0.15em; }
+.spaced    { word-spacing: 0.5em; }
+.underline { text-decoration: underline; text-decoration-color: tomato; text-underline-offset: 4px; }
+.strike    { text-decoration: line-through; }
+.shadow    { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); font-size: 1.5rem; }
+.indent    { text-indent: 2em; }
+.right     { text-align: right; }
+.center    { text-align: center; }
+.justify   { text-align: justify; }
+.mono      { font-family: "Courier New", monospace; background: #e8edf2; padding: 0.1em 0.4em; }
+
+/* ---- UNITS demo ---- */
+.unit-row { margin: 0.5rem 0; padding: 0.4rem; background: #cfe3f5; }
+.u-px  { width: 200px; }
+.u-pct { width: 50%; }
+.u-em  { width: 15em; }
+.u-vw  { width: 30vw; }
+.u-pt  { font-size: 14pt; }
+
+/* ---- CASCADE demo: external sets blue; internal & inline will override ---- */
+.cascade { color: blue; font-weight: 400; }
+
+footer { text-align: center; padding: 2rem 1rem; font-size: 0.875rem; color: #5b6b7b; }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) { h1 { font-size: 1.75rem; } .u-vw { width: 60vw; } }

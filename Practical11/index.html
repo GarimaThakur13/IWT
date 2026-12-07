@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Showcase: Inline, Internal and External</title>
+
+  <!-- 1) EXTERNAL CSS: linked stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 2) INTERNAL CSS: <style> block inside <head> -->
+  <style>
+    /* Internal rules apply to this page only and override external rules
+       when specificity is equal and they come later. */
+    .cascade { color: green; font-weight: 700; }
+
+    .internal-badge {
+      display: inline-block;
+      background-color: #c9f1e1;
+      color: #0b5c43;
+      padding: 0.1em 0.8em;
+      border-radius: 1em;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>CSS Showcase</h1>
+    <p>One page, three ways to add CSS: inline, internal and external.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== SECTION 1: Three methods ===== -->
+    <section class="card">
+      <h2>1. Three Ways to Add CSS</h2>
+      <p class="lead">External CSS lives in a separate <span class="mono">.css</span> file linked with <span class="mono">&lt;link&gt;</span>. It is the best choice for sites with many pages because one file styles all of them.</p>
+      <p>Internal CSS sits in a <span class="mono">&lt;style&gt;</span> tag: <span class="internal-badge">internal style</span> (this badge is styled there).</p>
+      <!-- 3) INLINE CSS: style attribute on the element itself -->
+      <p style="background-color: #fff3bf; color: #7a4b00; padding: 14px 18px; border-radius: 16px; border: 2px solid #ffe066;">
+        This paragraph uses <strong>inline CSS</strong> via the <span class="mono">style</span> attribute. It affects only this one element.
+      </p>
+    </section>
+
+    <!-- ===== SECTION 2: Cascade ===== -->
+    <section class="card">
+      <h2>2. The Cascade: Who Wins?</h2>
+      <p class="cascade">External says blue, internal says green: this text is green (internal comes later).</p>
+      <p class="cascade" style="color: red; font-weight: 700; ">Inline says red: inline beats both, so this text is red.</p>
+      <p class="note">Priority order: inline, then internal/external (by specificity and order), then browser defaults.</p>
+    </section>
+
+    <!-- ===== SECTION 3: Selectors ===== -->
+    <section class="card">
+      <h2>3. Selectors</h2>
+      <ul>
+        <li>Element selector: <span class="mono">p { }</span></li>
+        <li>Class selector: <span class="mono">.card { }</span></li>
+        <li>ID selector: <span class="mono">#units-box { }</span></li>
+        <li>Group selector: <span class="mono">h1, h2, h3 { }</span></li>
+        <li>Descendant, child and sibling: <span class="mono">A B</span>, <span class="mono">A &gt; B</span>, <span class="mono">A + B</span></li>
+        <li>Attribute, pseudo-class and pseudo-element selectors (see the links, list stripes and drop cap)</li>
+      </ul>
+      <p>Attribute selector in action: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">MDN (https link, green)</a> and <a href="page2.html">local link (blue)</a>. Hover over them.</p>
+    </section>
+
+    <!-- ===== SECTION 4: Colors ===== -->
+    <section class="card">
+      <h2>4. Colors</h2>
+      <p>
+        <span style="color: tomato;">Named</span>,
+        <span style="color: #8e44ad;">Hex</span>,
+        <span style="color: rgb(0, 128, 128);">RGB</span>,
+        <span style="color: hsl(30, 90%, 45%);">HSL</span> and
+        <span style="background-color: rgba(231, 76, 60, 0.25); padding: 0 6px;">RGBA (transparent)</span>.
+      </p>
+    </section>
+
+    <!-- ===== SECTION 5: Units ===== -->
+    <section class="card" id="units-box">
+      <h2>5. Units</h2>
+      <div class="unit-row u-px">200px (absolute)</div>
+      <div class="unit-row u-pct">50% (relative to parent)</div>
+      <div class="unit-row u-em">15em (relative to font size)</div>
+      <div class="unit-row u-vw">30vw (viewport width)</div>
+      <div class="unit-row u-pt">14pt (points, used for print)</div>
+      <p>Resize the browser window to see which boxes change.</p>
+    </section>
+
+    <!-- ===== SECTION 6: Typography ===== -->
+    <section class="card">
+      <h2>6. Typography and Text Styling</h2>
+      <h3>Font properties</h3>
+      <p><span class="bold">Bold</span>, <span class="italic">italic</span>, <span class="mono">monospace</span>, and a serif heading above (Georgia) against sans-serif body text.</p>
+      <h3>Text properties</h3>
+      <p class="upper">Uppercase with letter spacing</p>
+      <p class="spaced">Word spacing widened between words</p>
+      <p><span class="underline">Colored underline</span> and <span class="strike">strikethrough</span></p>
+      <p class="shadow">Text shadow</p>
+      <p class="indent">Indented first line. Text indent pushes the first line of a paragraph inward, a classic print convention for body copy.</p>
+      <p class="right">Right aligned</p>
+      <p class="center">Center aligned</p>
+      <p class="justify">Justified text spreads each line to fill the full width of its container, creating even edges on both sides, which is common in newspapers and books.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    Built with HTML and CSS &middot; style.css (external), &lt;style&gt; (internal), style="" (inline)
+  </footer>
+
+</body>
+</html>
